@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <main class="container">
+        <header class="hero">
+            <h1 class="title">
+                <span class="text-reveal" style="--delay: 0.2s">Happy</span>
+                <span class="text-reveal" style="--delay: 0.4s">New</span>
+                <span class="text-reveal" style="--delay: 0.6s">Year</span>
+                <span class="year-highlight" style="--delay: 1s">2026</span>
+            </h1>
+            <p class="subtitle">The future awaits. Let's countdown together.</p>
+        </header>
+
+        <section class="countdown-section">
+            <div class="timer-container glass-panel">
+                <div class="time-unit">
+                    <span id="days">00</span>
+                    <label>Days</label>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span id="hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span id="minutes">00</span>
+                    <label>Minutes</label>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span id="seconds">00</span>
+                    <label>Seconds</label>
+                </div>
+            </div>
+        </section>
+
+        <section class="resolution-section glass-panel">
+            <h2>Your 2026 Resolution</h2>
+            <div class="input-group">
+                <input type="text" id="resolutionInput" placeholder="My goal for 2026 is...">
+                <button id="submitResolution">Commit</button>
+            </div>
+            <p id="resolutionMessage" class="hidden">Resolution set! Make it happen.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

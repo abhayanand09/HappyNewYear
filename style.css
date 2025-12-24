@@ -1,0 +1,243 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #ffffff;
+    --accent-gold: #FFD700;
+    --accent-purple: #9D00FF;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+    z-index: 10;
+    padding: 2rem;
+}
+
+/* Typography */
+.hero {
+    margin-bottom: 4rem;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.text-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: reveal 0.8s forwards;
+    animation-delay: var(--delay);
+}
+
+.year-highlight {
+    color: transparent;
+    background: linear-gradient(45deg, var(--accent-gold), #FFF8DC);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: 5rem;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: var(--delay);
+}
+
+.subtitle {
+    opacity: 0.8;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* Glassmorphism */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Countdown */
+.timer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.time-unit span {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.time-unit label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+.separator {
+    font-size: 3rem;
+    padding-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Forms */
+.resolution-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.resolution-section h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.input-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 1rem;
+    color: white;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 2px var(--accent-gold);
+}
+
+button {
+    background: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 0 2rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: #FFF8DC;
+}
+
+.hidden {
+    display: none;
+}
+
+#resolutionMessage {
+    margin-top: 1rem;
+    color: var(--accent-gold);
+    animation: fadeIn 0.5s;
+}
+
+/* Animations Keyframes */
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .year-highlight {
+        font-size: 3rem;
+    }
+
+    .time-unit span {
+        font-size: 2rem;
+    }
+
+    .separator {
+        display: none;
+        /* Hide colons on small screens if wrapping */
+    }
+
+    .timer-container {
+        gap: 0.5rem;
+    }
+}
